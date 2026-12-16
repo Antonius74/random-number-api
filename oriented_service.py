@@ -10,7 +10,7 @@ RENDER_HOST = "random-number-orientation.onrender.com"
 
 
 def draw_number_and_orientation(minimo: int = 1, massimo: int = 64) -> str:
-    number = random.randint(minimo, massimo) % 22
+    number = (random.randint(minimo, massimo) % 22) + 1
     orientation = "capovolto" if random.randint(0, 1) == 1 else "dritto"
     return f"{number} {orientation}"
 

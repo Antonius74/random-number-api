@@ -49,7 +49,7 @@ After deploying the service, use `https://random-number-api.onrender.com/mcp` as
 
 ## Number and orientation service
 
-A second, independent service draws a number between 1 and 64 (inclusive), applies modulo 22 to it, then returns the result followed by a random orientation. `0` maps to `dritto` and `1` maps to `capovolto`. The printed number is therefore between 0 and 21. Example output:
+A second, independent service draws a number between 1 and 64 (inclusive), applies `(number % 22) + 1`, then returns the result followed by a random orientation. `0` maps to `dritto` and `1` maps to `capovolto`. The printed number is therefore between 1 and 22. Example output:
 
 ```text
 12 dritto
