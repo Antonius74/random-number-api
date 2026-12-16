@@ -35,6 +35,18 @@ Returns a JSON health status:
 {"status":"ok"}
 ```
 
+## MCP server for LLM clients
+
+The service also exposes a Model Context Protocol (MCP) Streamable HTTP endpoint at `/mcp`. It provides the `get_random_number` tool, which returns an integer from 1 to 64, inclusive.
+
+For a local server, configure an MCP-compatible client to connect to:
+
+```text
+http://localhost:8000/mcp
+```
+
+After deploying the service, use `https://random-number-api.onrender.com/mcp` as the MCP endpoint. The service accepts MCP connections at that Render hostname and on localhost for development.
+
 ## Deploy on Render
 
 This repository includes a `render.yaml` blueprint. In Render, create a new Blueprint deployment and connect this repository. Render will install the dependencies and start the API using the platform-provided port.
