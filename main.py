@@ -3,24 +3,12 @@ import random
 
 from fastapi import FastAPI, Query
 from fastapi.responses import PlainTextResponse
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
 RENDER_HOST = "random-number-api.onrender.com"
 
-mcp_server = FastMCP(
-    "Random Number API",
-    host="0.0.0.0",
-    stateless_http=True,
-    transport_security=TransportSecuritySettings(
-        allowed_hosts=[
-            RENDER_HOST,
-            f"{RENDER_HOST}:*",
-            "localhost:*",
-            "127.0.0.1:*",
-        ]
-    ),
-)
+mcp_server = MCPServer("Random Number API")
 
 
 @mcp_server.tool()
@@ -33,6 +21,21 @@ def get_random_number() -> int:
 async def lifespan(app: FastAPI):
     async with mcp_server.session_manager.run():
         yield
+
+
+mcp_app = mcp_server.streamable_http_app(
+    json_response=True,
+    stateless_http=True,
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            RENDER_HOST,
+            f"{RENDER_HOST}:*",
+            "localhost:*",
+            "127.0.0.1:*",
+        ]
+    ),
+    host="0.0.0.0",
+)
 
 
 app = FastAPI(
@@ -61,4 +64,4 @@ def health() -> dict[str, str]:
 
 
 # Mount last so FastAPI's REST endpoints and documentation keep precedence.
-app.mount("/", mcp_server.streamable_http_app())
+app.mount("/", mcp_app)
