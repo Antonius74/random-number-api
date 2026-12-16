@@ -8,7 +8,7 @@ app = FastAPI(title="Random Number API", description="Restituisce un numero casu
 @app.get("/", response_class=PlainTextResponse)
 def random_number(
     minimo: int = Query(1, description="Valore minimo incluso"),
-    massimo: int = Query(100, description="Valore massimo incluso"),
+    massimo: int = Query(64, description="Valore massimo incluso"),
 ) -> str:
     if minimo > massimo:
         from fastapi import HTTPException

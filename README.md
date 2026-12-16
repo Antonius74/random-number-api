@@ -17,7 +17,7 @@ The service is available at `http://localhost:8000`. Interactive API documentati
 
 ### `GET /`
 
-Returns a plain-text random integer from 1 to 100 by default.
+Returns a plain-text random integer from 1 to 64 by default (both endpoints included).
 
 Optional query parameters set the inclusive range:
 
